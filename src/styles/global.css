@@ -1,0 +1,370 @@
+/* Ported from the old site's Chakra theme: dark #282c34, Fira Mono, white links. */
+
+@font-face {
+  font-family: 'Fira Mono';
+  src: url('/fonts/FiraMono-Regular.woff2') format('woff2'), url('/fonts/FiraMono-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #282c34;
+  --fg: #aaaaaa;
+  --fg-strong: #ffffff;
+  --accent: #61afef;
+  --border: rgba(255, 255, 255, 0.15);
+  --maxw: 960px;
+  --mono: 'Fira Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mono);
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--fg-strong);
+  font-family: inherit;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.85rem;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 1.6rem 0 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.2rem 0 0.6rem;
+}
+
+h4 {
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+a {
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+p {
+  margin: 0.75rem 0;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+ul li {
+  margin: 0.15rem 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+time {
+  color: var(--fg);
+  font-size: 0.9rem;
+  display: block;
+}
+
+/* Layout container */
+.container {
+  padding: 2rem;
+  margin: 0 auto;
+  max-width: var(--maxw);
+}
+
+.container--narrow {
+  max-width: 720px;
+}
+
+/* Header row: profile image + name */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 720px) {
+  .masthead {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    align-items: center;
+  }
+}
+
+.masthead img {
+  border-radius: 4px;
+  display: block;
+}
+
+.masthead h1 {
+  margin: 0;
+}
+
+/* Emoji / icon prefix */
+.i {
+  font-style: normal;
+  user-select: none;
+  padding-right: 0.5rem;
+}
+
+.i--tight {
+  padding-right: 0;
+}
+
+/* Section title with anchor */
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.title a {
+  text-decoration: none;
+  color: var(--fg-strong);
+}
+
+.title a:hover {
+  text-decoration: underline;
+}
+
+/* Two-column responsive grid (was Chakra SimpleGrid) */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Summary / description text */
+.summary {
+  display: block;
+  padding-bottom: 1rem;
+}
+
+/* Event links row */
+.events {
+  padding-bottom: 0.5rem;
+}
+
+.events div {
+  margin: 0.1rem 0;
+}
+
+.bracket {
+  color: var(--fg);
+}
+
+/* Tooltip emoji (countries business/pleasure markers) */
+[data-title] {
+  position: relative;
+  cursor: pointer;
+}
+
+[data-title]:hover::after {
+  content: attr(data-title);
+  position: absolute;
+  font-size: 12px;
+  padding: 2px 4px;
+  background: var(--bg);
+  border: 1px solid #000;
+  width: max-content;
+  z-index: 1;
+  bottom: 2px;
+  left: 5px;
+  color: var(--fg-strong);
+}
+
+/* Nav menu (blog / unlisted) */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.menu a {
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu .spacer {
+  flex: 1;
+}
+
+/* Unlisted badge */
+.unlisted-note {
+  font-size: 0.8rem;
+  color: var(--fg);
+  opacity: 0.7;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  margin: 1rem 0;
+}
+
+/* Prose (blog + markdown pages) */
+.prose {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #c8c8c8;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--mono);
+  color: var(--fg-strong);
+}
+
+.prose p {
+  margin: 1rem 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1rem 0;
+  padding-left: 1rem;
+  color: var(--fg);
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.prose th {
+  color: var(--fg-strong);
+}
+
+/* Card list for projects */
+.card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+}
+
+.card h3 {
+  margin: 0 0 0.35rem;
+}
+
+.card .tags {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Footer */
+.footer {
+  max-width: var(--maxw);
+  margin: 2rem auto 0;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.footer a {
+  text-decoration: none;
+}

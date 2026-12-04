@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const trips = (await getCollection('travel')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => new Date(d).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Base unlisted title="Travel diaries - Darko Kukovec">
+  <div class="container">
+    <header class="masthead">
+      <h1><span class="i">✈️</span> Travel diaries</h1>
+    </header>
+    <p class="muted">Unlisted. Notes and photos from trips, kept in the repo as Markdown.</p>
+
+    {trips.map((trip) => (
+      <article>
+        <h3><a href={`/travel/${trip.id}`}>{trip.data.title}</a></h3>
+        <p class="muted"><time datetime={trip.data.date.toISOString()}>{fmt(trip.data.date)}</time></p>
+        {trip.data.summary && <p>{trip.data.summary}</p>}
+      </article>
+    ))}
+
+    <p><a href="/">← Home</a></p>
+  </div>
+</Base>

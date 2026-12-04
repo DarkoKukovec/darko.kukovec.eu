@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+
+const byStatus = (s: string) => projects.filter((p) => p.status === s);
+const order = ['Live', 'Active', 'Design'];
+---
+
+<Base unlisted title="Projects - Darko Kukovec">
+  <div class="container">
+    <header class="masthead">
+      <h1><span class="i">🛠</span> Projects</h1>
+    </header>
+    <p class="muted">
+      Unlisted. Things I built to scratch an itch, mostly self-hosted in the homelab. Status is the
+      honest current state, not a label.
+    </p>
+
+    {order.map((status) => (
+      <section>
+        <h2 class="title">
+          <span class="i">▸</span><a href={`#${status}`}>{status}</a>
+          <span class="muted" style="font-weight:normal"> ({byStatus(status).length})</span>
+        </h2>
+        {byStatus(status).map((p) => (
+          <article>
+            <h3>{p.name}</h3>
+            <p>{p.tagline}</p>
+            {p.stack && <p class="muted"><small>{p.stack}</small></p>}
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <p><a href="/">← Home</a></p>
+  </div>
+</Base>

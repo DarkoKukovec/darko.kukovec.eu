@@ -1,0 +1,253 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import {
+  profile,
+  links,
+  talks,
+  openSource,
+  countries,
+  airports,
+  ships,
+  activeShows,
+  endedShows,
+  hardware,
+  devSoftware,
+  otherSoftware,
+} from '../data/homepage';
+
+// Intro is split around the one inline link (Atwood's law) so it renders as a real anchor.
+const [introBefore, introAfter = ''] = profile.intro.split("Atwood's law");
+
+// Blog posts: local markdown collection + external Infinum links, newest first.
+const local = await getCollection('blog');
+const localPosts = local.map((p) => ({
+  title: p.data.title,
+  date: p.data.date,
+  summary: p.data.summary ?? '',
+  url: `/crumbs/${p.id}`,
+}));
+
+const externalPosts = [
+  {
+    title: 'The Role of JavaScript in the Biggest iOS Security Exploit Yet',
+    url: 'https://infinum.com/the-capsized-eight/the-role-of-javascript-in-the-biggest-ios-security-exploit-yet',
+    date: new Date('2019-09-03'),
+    summary:
+      'A few months ago, Google Project Zero discovered a bunch of security exploits in iOS versions from 10.0 up to 12.1.3 that cover a total of 1.4 billion devices.',
+  },
+  {
+    title: 'Hey Google, I/O 2019 Was a Big Deal for Web Development',
+    url: 'https://infinum.com/the-capsized-eight/hey-google-io-2019-big-deal-web-development',
+    date: new Date('2019-05-14'),
+    summary:
+      'Web is an open place and many people and companies collaborate in moving it forward, but the Google I/O conference is probably the biggest event where a bunch of new features and concepts are introduced.',
+  },
+  {
+    title: 'Squeezing Webpack into backend frameworks',
+    url: 'https://infinum.co/the-capsized-eight/squeezing-webpack-into-backend-frameworks',
+    date: new Date('2017-01-24'),
+    summary:
+      'If you ever made a website, it probably contained some assets like images, CSS and JavaScript. In order for a page to be fast, it’s a good idea to concatenate all your JavaScript assets into one file and all your CSS assets into another. Caching might also be tricky…',
+  },
+  {
+    title: 'Hide annoying cookie notifications with the help of The Cookie Monster',
+    url: 'https://infinum.co/the-capsized-eight/hide-the-annoying-cookie-notifications-with-the-help-of-cookie-monster',
+    date: new Date('2015-09-30'),
+    summary:
+      'If you spend a lot of time surfing the Internet, you are probably annoyed by the strange cookie messages appearing on many web pages. These messages are the result of the EU cookie law, which states that the user of the website must be informed if their actions are tracked with Internet cookies.',
+  },
+  {
+    title: 'Web Components - building blocks of the future web',
+    url: 'https://infinum.co/the-capsized-eight/web-components-building-blocks-of-the-future-web',
+    date: new Date('2014-03-27'),
+    summary:
+      "Every now and then a technology comes out that changes the web landscape. In 2008, Google announced Google Chrome, a simple but fast and powerful browser. Around the same time, HTML5 started to emerge and gave us access to a lot of new features. Now it's time to embrace another new technology called Web Components.",
+  },
+  {
+    title: 'Web technologies for desktop development',
+    url: 'https://infinum.co/the-capsized-eight/web-technologies-for-desktop-development',
+    date: new Date('2013-10-28'),
+    summary:
+      'This Saturday, the second consecutive Webcamp Zagreb tech conference took place. This year, there were around 600 participants from Croatia and the region, and they could choose between 24 presentations.',
+  },
+];
+
+const posts = [...localPosts, ...externalPosts].sort(
+  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+);
+
+const fmt = (d: Date) =>
+  new Date(d).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base>
+  <div class="container">
+    <header class="masthead">
+      <img src="/profile-small@3x.jpg" alt="Profile photo" width="160" height="160" loading="eager" />
+      <h1>{profile.name}<span class="i" style="padding-left:.5rem">{profile.emoji}</span></h1>
+    </header>
+
+    <!-- About me -->
+    <section>
+      <h2 class="title"><span class="i">👨‍💻</span><a href="#about-me">About me</a></h2>
+      <p><span class="i" aria-hidden="true">🇭🇷</span>{profile.location}</p>
+      <p>
+        <span class="i" style="color:#ff6267" aria-hidden="true">∞</span>
+        <a href={profile.roleUrl}>{profile.role}</a>
+      </p>
+      <main>
+        {introBefore}<a href={profile.atwoodUrl}>Atwood's law</a>{introAfter}
+      </main>
+      <ul>
+        {links.map((l) => (
+          <li>
+            <span class="i" aria-hidden="true">{l.icon}</span>
+            {l.label}: {l.href ? <a href={l.href}>{l.text}</a> : <span>{l.text}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Blog posts -->
+    <section>
+      <h2 class="title"><span class="i">📝</span><a href="#blog-posts">Blog posts</a></h2>
+      {posts.map((post) => (
+        <article>
+          <h3><a href={post.url}>{post.title}</a></h3>
+          <time datetime={new Date(post.date).toISOString()}>{fmt(post.date)}</time>
+          {post.summary && <summary>{post.summary}</summary>}
+        </article>
+      ))}
+    </section>
+
+    <!-- Talks -->
+    <section>
+      <h2 class="title"><span class="i">👨‍🏫</span><a href="#talks">Talks</a></h2>
+      {talks.map((talk) => (
+        <article>
+          <h3>{talk.title}</h3>
+          <div class="events">
+            {talk.events.map((ev) => (
+              <div>
+                {ev.url ? <a href={ev.url}>{ev.name}</a> : <span>{ev.name}</span>}
+                {ev.video && <span> <span class="bracket">[</span><a href={ev.video}>Video</a><span class="bracket">]</span></span>}
+                {ev.slides && <span> <span class="bracket">[</span><a href={ev.slides}>Slides</a><span class="bracket">]</span></span>}
+                {ev.repo && <span> <span class="bracket">[</span><a href={ev.repo}>Repo</a><span class="bracket">]</span></span>}
+              </div>
+            ))}
+          </div>
+          {talk.summary && <span class="summary">{talk.summary}</span>}
+        </article>
+      ))}
+    </section>
+
+    <!-- Open source -->
+    <section>
+      <h2 class="title"><span class="i">💖</span><a href="#open-source">Open source</a></h2>
+      {openSource.map((item) => (
+        <article>
+          <h3><a href={item.url}>{item.title}</a></h3>
+          <span class="summary">{item.summary}</span>
+        </article>
+      ))}
+    </section>
+
+    <!-- Hobbies -->
+    <section>
+      <h2 class="title"><span class="i">🦄</span><a href="#hobbies">Hobbies</a></h2>
+
+      <article>
+        <h3 class="title"><span class="i">🌍</span><a href="#travel">Travel</a></h3>
+        <div class="grid">
+          <div>
+            <h4>Countries ({countries.length}):</h4>
+            <small>
+              Business (<span class="i i--tight">💼</span>) or pleasure (<span class="i i--tight">🍹</span>)
+            </small>
+            <ul>
+              {countries.map((c) => (
+                <li>
+                  <span class="i" aria-hidden="true">{c.flag}</span>
+                  {c.name}{' '}
+                  {c.business && <span class="i i--tight" data-title={c.business}>💼</span>}
+                  {c.pleasure && <span class="i i--tight" data-title={c.pleasure}>🍹</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Airports ({airports.length}):</h4>
+            <ul>
+              {airports.map((a) => (
+                <li><span class="i" aria-hidden="true">{a.flag}</span>{a.name}</li>
+              ))}
+            </ul>
+            <h4>Cruise ships ({ships.length}):</h4>
+            <ul>
+              {ships.map((s) => (
+                <li><span class="i" aria-hidden="true">🛳</span><a href={s.url}>{s.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <h3 class="title"><span class="i">📺</span><a href="#tv">TV Shows</a></h3>
+        <div class="grid">
+          <div>
+            <h4>Favorite active shows:</h4>
+            <ul>
+              {activeShows.map((s) => (
+                <li><span class="i" aria-hidden="true">{s.icon}</span>{s.name}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Favorite ended shows:</h4>
+            <ul>
+              {endedShows.map((s) => (
+                <li><span class="i" aria-hidden="true">{s.icon}</span>{s.name}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- What I use -->
+    <section>
+      <h2 class="title"><span class="i">🛠</span><a href="#what-i-use">What I use</a></h2>
+      <article>
+        <h3 class="title"><span class="i">🖥</span><a href="#hardware">Hardware</a></h3>
+        <ul>
+          {hardware.map((h) => (
+            <li><span class="i" aria-hidden="true">💻</span>{h}</li>
+          ))}
+        </ul>
+      </article>
+      <article>
+        <h3 class="title"><span class="i">🔮</span><a href="#software">Software</a></h3>
+        <div class="grid">
+          <div>
+            <h4>Development</h4>
+            <ul>
+              {devSoftware.map((s) => (
+                <li><a href={s.url}>{s.name}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Other</h4>
+            <ul>
+              {otherSoftware.map((s) => (
+                <li><a href={s.url}>{s.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base unlisted title="Homelab - Darko Kukovec">
+  <div class="container">
+    <header class="masthead">
+      <h1><span class="i">🏠</span> Homelab</h1>
+    </header>
+    <p class="muted">
+      Unlisted. A self-hosted stack running on hardware I own, behind one reverse proxy with
+      single sign-on. Everything is declarative: infrastructure in Terraform, services as Docker
+      Compose reconciled by GitOps, secrets as age ciphertext. No cloud dependency for the parts
+      that matter.
+    </p>
+
+    <section>
+      <h2 class="title"><span class="i">🧱</span><a href="#principles">Principles</a></h2>
+      <ul>
+        <li>Declarative end to end — if it is not in git, it does not exist.</li>
+        <li>One entry point: a reverse proxy terminates TLS and fronts every service.</li>
+        <li>One identity: SSO with passkeys in front of anything without its own login.</li>
+        <li>Local by default: AI inference, search, and memory run on my own hardware.</li>
+        <li>Boring and recoverable: a known restore path for every stateful service.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">🗺️</span><a href="#topology">Topology</a></h2>
+      <p>
+        Fiber hands off to a UniFi gateway. A small set of hosts sit behind it, split by role.
+        Most services live on one application VM, orchestrated by Komodo (Docker Compose, GitOps,
+        secrets). Storage is ZFS on a NAS VM. One box does media transcoding; one does local AI.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Host</th><th>Role</th><th>Hardware</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>App server (VM)</td><td>Most Docker services, reverse proxy, SSO, DNS</td><td>Proxmox guest</td></tr>
+          <tr><td>Hypervisor</td><td>Runs the VMs</td><td>AMD Ryzen 7, 64 GB, Proxmox VE</td></tr>
+          <tr><td>NAS (VM)</td><td>ZFS storage, NFS/SMB exports</td><td>4× 12 TB RAIDZ1 (~32 TiB usable)</td></tr>
+          <tr><td>Media server</td><td>Plex transcoding</td><td>Intel NUC, i7 + Quick Sync</td></tr>
+          <tr><td>AI box</td><td>Local LLM inference</td><td>Mac Studio, M5 Max, 128 GB</td></tr>
+          <tr><td>Smart-home hub</td><td>Home Assistant</td><td>Home Assistant Yellow (RPi CM4)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">🌐</span><a href="#network">Network</a></h2>
+      <p>
+        Segmented with VLANs: infrastructure, trusted household devices, and IoT on separate
+        segments. IoT cannot reach infrastructure except the smart-home hub. A network-wide DNS
+        server does ad/tracker blocking and resolves every internal service through one wildcard,
+        so adding a service is one proxy route and zero DNS edits. Public access is a single
+        wildcard domain pointing at the home IP through dynamic DNS; the public record never
+        changes when the IP does.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">🔐</span><a href="#security">Security</a></h2>
+      <ul>
+        <li>SSO with passkeys and per-app access; an access log for every internal service.</li>
+        <li>Three auth tiers at the edge: public (built-in auth), SSO, and LAN-only (no route at all).</li>
+        <li>Secrets are age-encrypted in the repo, scoped per service, injected only where needed.</li>
+        <li>Default deny inbound from the internet; only 80/443 reach the proxy.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">🤖</span><a href="#local-ai">Local AI</a></h2>
+      <p>
+        The newest layer. A Mac Studio runs quantized open-weight models through an
+        OpenAI-compatible server. A gateway in front hands out per-client keys and usage stats.
+        On top of that: a multi-user chat UI, a private web-search backend, a memory backend for
+        agents, and an orchestration control plane. My coding agents on the laptop and on the
+        studio route through the same gateway, so spend and models are observable in one place.
+      </p>
+      <ul>
+        <li>Inference: MLX server serving quantized checkpoints, OpenAI-compatible.</li>
+        <li>Gateway: per-client virtual keys, routing, and usage tracking.</li>
+        <li>Memory: a vector-backed recall/retain engine the agents talk to.</li>
+        <li>Search: a self-hosted metasearch engine as the chat UI's web backend.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">📦</span><a href="#services">Services</a></h2>
+      <p class="muted">A representative slice, grouped by purpose.</p>
+      <div class="grid">
+        <div>
+          <h4>Media</h4>
+          <ul>
+            <li>Plex + the *arr stack for requests and automation</li>
+            <li>Immich for photos, with built-in ML</li>
+            <li>Dawarich for location history</li>
+          </ul>
+          <h4>Documents & tasks</h4>
+          <ul>
+            <li>Paperless-ngx for documents and OCR</li>
+            <li>Vikunja for tasks, Linkwarden for bookmarks</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Observability</h4>
+          <ul>
+            <li>Dozzle for logs, Beszel for metrics</li>
+            <li>Uptime Kuma for alerts</li>
+          </ul>
+          <h4>Backups</h4>
+          <ul>
+            <li>Backrest (restic) for files, Databasus for databases</li>
+            <li>Encrypted, offsite, with a tested restore</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p><a href="/">← Home</a></p>
+  </div>
+</Base>

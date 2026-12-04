@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base unlisted title="Home Assistant - Darko Kukovec">
+  <div class="container">
+    <header class="masthead">
+      <h1><span class="i">🏡</span> Home Assistant</h1>
+    </header>
+    <p class="muted">
+      Unlisted. The smart home runs on Home Assistant. The interesting part is not the devices —
+      it is that all automation and helper configuration is written in TypeScript and compiled to
+      native Home Assistant YAML. Zero runtime overhead: automations run in HA's core engine, not
+      in a sidecar.
+    </p>
+
+    <section>
+      <h2 class="title"><span class="i">💡</span><a href="#why">Why a DSL</a></h2>
+      <p>
+        UI-managed and YAML automations do not scale: string entity IDs, no type checking, no
+        refactoring, no review. A typed project fixes all four. You author automations as classes;
+        the compiler emits the YAML Home Assistant expects and deploys it. A renamed entity is a
+        compile error, not a silent break at 2 a.m.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">⚙️</span><a href="#pipeline">Pipeline</a></h2>
+      <pre><code>HA instance
+   │  codegen reads the registries over SSH
+   ▼
+_.ts            auto-generated typed entity tree
+   │            area → device → entity → attributes
+   ▼
+automations/    hand-written classes extending Automation
+helpers/        hand-written helper definitions
+   │  compiler: TypeScript → HA YAML/JSON
+   ▼
+deploy          push to the instance, reload</code></pre>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">🌳</span><a href="#tree">The entity tree</a></h2>
+      <p>
+        Codegen reads Home Assistant's area, device, and entity registries and emits one typed
+        tree. No string IDs anywhere — every entity is a property path, and the editor's hover
+        tells you what it actually is.
+      </p>
+      <pre><code>_.livingRoom.tv.mediaPlayer        // media_player.living_room_tv
+_.hallway.motionSensor.motion      // binary_sensor.hallway_motion
+_.zone.home                        // zone.home
+_.notify.phone                     // notify.mobile_app_phone</code></pre>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">🤖</span><a href="#automations">Automations</a></h2>
+      <p>
+        An automation is a class. The class name becomes the automation ID. Three properties —
+        <code>on</code> (trigger), <code>only</code> (condition), and <code>steps</code> (action) —
+        each have a distinct type, so mixing them up is a compile error.
+      </p>
+      <pre><code>class HallwayNightLight extends Automation &#123;
+  on = _.hallway.motionSensor.motion.when.changesTo.detected
+  only = $if.duringTime(&#123; after: "22:00", before: "06:00" &#125;)
+  steps = _.hallway.ceilingLight.light.turnOn(&#123; brightness: 80 &#125;)
+&#125;</code></pre>
+      <p>
+        States are typed properties, not strings: <code>.is.detected</code>,
+        <code>.is.playing</code>, <code>.is.locked</code>, derived per domain and device class.
+        Triggers, conditions, and actions have their own helper namespaces
+        (<code>$on</code>, <code>$if</code>, <code>$do</code>, <code>$tmpl</code>).
+      </p>
+    </section>
+
+    <section>
+      <h2 class="title"><span class="i">📡</span><a href="#devices">Devices</a></h2>
+      <p>
+        A mix of protocols, coordinated by Home Assistant and a Zigbee-to-MQTT bridge:
+      </p>
+      <ul>
+        <li><strong>Zigbee / Thread</strong> — IKEA lights, remotes, door / motion / flood sensors.</li>
+        <li><strong>WiFi</strong> — smart plugs with power monitoring, hubs, speakers, climate.</li>
+        <li><strong>Bluetooth</strong> — temperature / humidity meters, presence.</li>
+        <li><strong>mmWave presence</strong> — multi-zone occupancy sensors in the main rooms.</li>
+        <li><strong>Matter</strong> — newer devices as they arrive.</li>
+      </ul>
+    </section>
+
+    <p><a href="/">← Home</a></p>
+  </div>
+</Base>

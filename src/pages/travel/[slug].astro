@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const trips = await getCollection('travel');
+  return trips.map((trip) => ({
+    params: { slug: trip.id },
+    props: { trip },
+  }));
+}
+
+const { trip } = Astro.props;
+const { Content } = await render(trip);
+
+const fmt = (d: Date) =>
+  new Date(d).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base unlisted title={`${trip.data.title} - Darko Kukovec`} description={trip.data.summary}>
+  <div class="container">
+    <article class="prose">
+      <h1>{trip.data.title}</h1>
+      <time datetime={trip.data.date.toISOString()}>{fmt(trip.data.date)}</time>
+      <Content />
+    </article>
+    <p><a href="/travel">← All diaries</a></p>
+  </div>
+</Base>

@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  // Unlisted pages set this true: adds noindex and hides the page from the menu.
+  unlisted?: boolean;
+}
+
+const {
+  title = 'Darko Kukovec',
+  description = 'My personal website',
+  unlisted = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="shortcut icon" href="/icons/48.png" />
+    <link rel="apple-touch-icon" href="/icons/192.png" />
+    <meta name="theme-color" content="#282C34" />
+    {unlisted && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <nav class="menu">
+      <a href="/">Home</a>
+      <a href="/crumbs">Blog</a>
+      {unlisted && (
+        <>
+          <span class="spacer"></span>
+          <a href="/lab/">Lab</a>
+          <a href="/hass/">HA</a>
+          <a href="/projects/">Projects</a>
+          <a href="/travel/">Travel</a>
+        </>
+      )}
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer class="footer">
+      <a href="/">darko.kukovec.eu</a> · Zagreb, Croatia · <a href="https://github.com/DarkoKukovec">GitHub</a>
+    </footer>
+  </body>
+</html>

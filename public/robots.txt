@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Unlisted pages — not linked from the index, kept out of search engines.
+Disallow: /lab
+Disallow: /lab/
+Disallow: /hass
+Disallow: /hass/
+Disallow: /projects
+Disallow: /projects/
+Disallow: /travel
+Disallow: /travel/
+
+Sitemap: https://darko.kukovec.eu/sitemap-index.xml

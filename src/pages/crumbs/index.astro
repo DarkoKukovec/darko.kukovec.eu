@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const fmt = (d: Date) =>
+  new Date(d).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title="Blog - Darko Kukovec">
+  <div class="container">
+    <header class="masthead">
+      <h1>Blog</h1>
+    </header>
+    <section>
+      {posts.length === 0 && <p>No posts yet.</p>}
+      {posts.map((post) => (
+        <article>
+          <h3><a href={`/crumbs/${post.id}`}>{post.data.title}</a></h3>
+          <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          {post.data.summary && <summary>{post.data.summary}</summary>}
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>

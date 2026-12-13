@@ -303,26 +303,26 @@ export const ships: Ship[] = [
 
 export const activeShows: Show[] = [
   { icon: '💯', name: '8 out of 10 Cats Does Countdown' },
+  { icon: '🧳', name: "Conan O'Brien Must Go" },
+  { icon: '🎮', name: 'Jet Lag: The Game' },
   { icon: '🤓', name: 'Last week tonight with John Oliver' },
   { icon: '🔎', name: 'Only Murders in the Building' },
   { icon: '👽', name: 'Pluribus' },
   { icon: '🧊', name: 'Severance' },
   { icon: '⚽️', name: 'Ted Lasso' },
   { icon: '🏙', name: 'The Daily Show' },
+  { icon: '🩺', name: 'The Pitt' },
 ];
 
 export const endedShows: Show[] = [
-  { icon: '📺', name: '30 Rock' },
   { icon: '👷', name: 'Arrested Development' },
-  { icon: '👨‍🚀', name: 'Ascension' },
   { icon: '👮', name: 'Brooklyn Nine-Nine' },
   { icon: '🕵️', name: 'Chuck' },
   { icon: '🎓', name: 'Community' },
   { icon: '👥', name: 'Dollhouse' },
   { icon: '🤠', name: 'Firefly' },
+  { icon: '🛋', name: 'Friends' },
   { icon: '🚀', name: 'Futurama' },
-  { icon: '👻', name: 'Gravity Falls' },
-  { icon: '😈', name: "Marvel's Daredevil" },
   { icon: '🕵️‍♀️', name: "Marvel's Jessica Jones" },
   { icon: '👨‍🔬', name: 'MythBusters' },
   { icon: '👩‍👩‍👧', name: 'Orphan Black' },
@@ -330,6 +330,7 @@ export const endedShows: Show[] = [
   { icon: '🏨', name: "Schitt's Creek" },
   { icon: '👨‍⚕️', name: 'Scrubs' },
   { icon: '🚲', name: 'Stranger Things' },
+  { icon: '🐻', name: 'The Bear' },
   { icon: '👼', name: 'The Good Place' },
   { icon: '👨‍💻', name: 'The IT Crowd' },
   { icon: '📺', name: 'The Newsroom' },

@@ -265,13 +265,19 @@ export const airports: Airport[] = [
   { flag: '🇩🇪', name: 'Hamburg, Germany' },
   { flag: '🇮🇸', name: 'Keflavik, Iceland' },
   { flag: '🇲🇹', name: 'Malta International Airport, Luqa, Malta' },
+  { flag: '🇲🇪', name: 'Podgorica, Montenegro' },
   { flag: '🇳🇱', name: 'Schiphol, Amsterdam, Netherlands' },
+  { flag: '🇲🇰', name: 'Skopje, North Macedonia' },
   { flag: '🇳🇴', name: 'Oslo, Norway' },
+  { flag: '🇵🇱', name: 'Warsaw, Poland' },
   { flag: '🇪🇸', name: 'Madrid Barajas, Spain' },
   { flag: '🇪🇸', name: 'Jerez, Spain' },
   { flag: '🇸🇪', name: 'Stockholm Arlanda, Sweden' },
+  { flag: '🇨🇭', name: 'Zurich, Switzerland' },
   { flag: '🇬🇧', name: 'Southampton, United Kingdom' },
   { flag: '🇺🇸', name: 'George Bush International Airport, Houston, TX' },
+  { flag: '🇺🇸', name: 'John F. Kennedy International Airport, New York, NY' },
+  { flag: '🇺🇸', name: 'Newark Liberty International Airport, Newark, NJ' },
 ];
 
 export const ships: Ship[] = [

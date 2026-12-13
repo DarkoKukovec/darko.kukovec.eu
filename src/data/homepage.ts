@@ -331,8 +331,9 @@ export const endedShows: Show[] = [
 export const hardware: string[] = [
   'Mac Studio (2026, M5 Max, 128 GB unified RAM) — local LLM inference',
   'MacBook Pro 14″ (M1 Pro, 2021) — primary dev machine',
-  'Google Pixel 9 Pro',
-  'Fossil Carlyle',
+  'Google Pixel 10 Pro',
+  'Garmin fenix 8',
+  'Garmin vivomove luxe',
 ];
 
 export const devSoftware: { name: string; url: string }[] = [

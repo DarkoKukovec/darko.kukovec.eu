@@ -255,6 +255,7 @@ export const countries: Country[] = [
 
 export const airports: Airport[] = [
   { flag: '🇧🇪', name: 'Brussels, Belgium' },
+  { flag: '🇧🇪', name: 'Charleroi, Belgium' },
   { flag: '🇭🇷', name: 'Zagreb, Croatia' },
   { flag: '🇩🇰', name: 'Copenhagen, Denmark' },
   { flag: '🇫🇮', name: 'Helsinki, Finland' },

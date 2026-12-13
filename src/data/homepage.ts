@@ -244,12 +244,15 @@ export const countries: Country[] = [
   { flag: '🇯🇲', name: 'Jamaica', business: '2015 - Falmouth' },
   { flag: '🇲🇹', name: 'Malta', pleasure: '2017 - Valetta, Gozo' },
   { flag: '🇲🇽', name: 'Mexico', business: '2015 - Cosumel' },
+  { flag: '🇲🇪', name: 'Montenegro', business: '2023 - Podgorica' },
   { flag: '🇳🇱', name: 'Netherlands', business: '2018/2019/2020 - Eindhoven', pleasure: '2013/2015 - Amsterdam' },
+  { flag: '🇲🇰', name: 'North Macedonia', business: '2023 - Skopje' },
   { flag: '🇸🇮', name: 'Slovenia', business: '2014/2015/2016/2017/2018/2019 - Ljubljana', pleasure: '2012 - Bled, Bohinj, Ljubljana, 2016 - Maribor' },
-  { flag: '🇪🇸', name: 'Spain', business: '2013 - Madrid, Cadiz' },
+  { flag: '🇪🇸', name: 'Spain', business: '2013 - Madrid, Cadiz', pleasure: '2025 - Barcelona' },
   { flag: '🇸🇪', name: 'Sweden', pleasure: '2014 - Stockholm' },
+  { flag: '🇨🇭', name: 'Switzerland', business: '2024 - Zurich' },
   { flag: '🇬🇧', name: 'United Kingdom', business: '2016 - Southampton', pleasure: '2013 - London' },
-  { flag: '🇺🇸', name: 'United States', business: '2015 - Houston, TX' },
+  { flag: '🇺🇸', name: 'United States', business: '2015 - Houston, TX', pleasure: '2024 - NYC, Lancaster PA, Boston, Washington DC' },
   { flag: '🇻🇦', name: 'Vatican City', pleasure: '2010' },
 ];
 

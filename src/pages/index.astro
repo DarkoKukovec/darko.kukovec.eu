@@ -13,7 +13,7 @@ import {
   endedShows,
   hardware,
   devSoftware,
-  otherSoftware,
+  homelabSoftware,
 } from '../data/homepage';
 
 // Intro is split around the one inline link (Atwood's law) so it renders as a real anchor.
@@ -223,7 +223,7 @@ const fmt = (d: Date) =>
         <h3 class="title"><span class="i">🖥</span><a href="#hardware">Hardware</a></h3>
         <ul>
           {hardware.map((h) => (
-            <li><span class="i" aria-hidden="true">💻</span>{h}</li>
+            <li><span class="i" aria-hidden="true">💻</span>{h.url ? <a href={h.url}>{h.name}</a> : h.name}{h.note ? ` — ${h.note}` : ''}</li>
           ))}
         </ul>
       </article>
@@ -231,7 +231,7 @@ const fmt = (d: Date) =>
         <h3 class="title"><span class="i">🔮</span><a href="#software">Software</a></h3>
         <div class="grid">
           <div>
-            <h4>Development</h4>
+            <h4>Development &amp; everyday</h4>
             <ul>
               {devSoftware.map((s) => (
                 <li><a href={s.url}>{s.name}</a></li>
@@ -239,9 +239,9 @@ const fmt = (d: Date) =>
             </ul>
           </div>
           <div>
-            <h4>Other</h4>
+            <h4>Homelab</h4>
             <ul>
-              {otherSoftware.map((s) => (
+              {homelabSoftware.map((s) => (
                 <li><a href={s.url}>{s.name}</a></li>
               ))}
             </ul>

@@ -58,6 +58,12 @@ export interface Show {
   name: string;
 }
 
+export interface HardwareItem {
+  name: string;
+  url?: string;
+  note?: string;
+}
+
 export const profile = {
   name: 'Darko Kukovec',
   emoji: '🍪',
@@ -328,30 +334,44 @@ export const endedShows: Show[] = [
   { icon: '☄️', name: 'Travelers' },
 ];
 
-export const hardware: string[] = [
-  'Mac Studio (2026, M5 Max, 128 GB unified RAM) — local LLM inference',
-  'MacBook Pro 14″ (M1 Pro, 2021) — primary dev machine',
-  'Google Pixel 10 Pro',
-  'Garmin fenix 8',
-  'Garmin vivomove luxe',
+export const hardware: HardwareItem[] = [
+  { name: 'Mac Studio (2026, M5 Max, 128 GB unified RAM)', note: 'local LLM inference' },
+  { name: 'MacBook Pro 14″ (M1 Pro, 2021)', note: 'primary dev machine' },
+  { name: 'Google Pixel 10 Pro' },
+  { name: 'Garmin fenix 8' },
+  { name: 'Garmin vivomove luxe' },
+  { name: 'Aoostar WTR PRO (Ryzen 7 5825U, 64 GB DDR4, 4× 12 TB RAID-Z1)', note: 'Proxmox host for TrueNAS and Komodo' },
+  { name: 'Trpimir (Intel NUC8i7HVK, i7-8809G, 32 GB RAM, 2 TB NVMe)', note: 'transcoding' },
+  { name: 'Home Assistant Yellow (Raspberry Pi CM4, 8 GB RAM, 256 GB storage, Zigbee coordinator)', url: 'https://www.nabucasa.com/hardware/', note: 'smart home hub' },
+  { name: 'UniFi stack (Gateway Max, USW Lite 16 PoE switch, U6+ AP, Cloud Key Gen2 Plus)', note: 'network' },
 ];
 
 export const devSoftware: { name: string; url: string }[] = [
-  { name: 'Zed', url: 'https://zed.dev/' },
-  { name: 'Visual Studio Code', url: 'https://code.visualstudio.com/' },
-  { name: 'Fira Code', url: 'https://github.com/tonsky/FiraCode' },
-  { name: 'Google Chrome', url: 'https://www.google.com/chrome/browser/desktop/index.html' },
-  { name: 'Ghostty', url: 'https://ghostty.org/' },
-  { name: 'Oh My ZSH', url: 'https://github.com/robbyrussell/oh-my-zsh' },
-  { name: 'starship', url: 'https://starship.rs/' },
-  { name: 'mise', url: 'https://mise.jdx.dev/' },
   { name: 'omp', url: 'https://omp.sh/' },
+  { name: 'mise', url: 'https://mise.jdx.dev/' },
+  { name: 'starship', url: 'https://starship.rs/' },
+  { name: 'iTerm', url: 'https://iterm2.com/' },
+  { name: 'Vivaldi', url: 'https://vivaldi.com/' },
+  { name: 'Wavebox', url: 'https://wavebox.io/' },
+  { name: 'Oh My ZSH', url: 'https://github.com/robbyrussell/oh-my-zsh' },
+  { name: 'Fira Code', url: 'https://github.com/tonsky/FiraCode' },
+  { name: 'Proton Pass', url: 'https://proton.me/pass' },
+  { name: 'Proton Mail', url: 'https://proton.me/mail' },
+  { name: 'Proton VPN', url: 'https://proton.me/vpn' },
+  { name: 'Signal', url: 'https://signal.org/' },
 ];
 
-export const otherSoftware: { name: string; url: string }[] = [
-  { name: 'Alfred', url: 'https://www.alfredapp.com/' },
-  { name: '1Password', url: 'https://1password.com/' },
+export const homelabSoftware: { name: string; url: string }[] = [
+  { name: 'Komodo', url: 'https://komo.do/' },
+  { name: 'oMLX', url: 'https://omlx.ai/' },
   { name: 'Plex', url: 'https://www.plex.tv/' },
   { name: 'Immich', url: 'https://immich.app/' },
   { name: 'Home Assistant', url: 'https://www.home-assistant.io/' },
+  { name: 'Authentik', url: 'https://goauthentik.io/' },
+  { name: 'TrueNAS', url: 'https://www.truenas.com/' },
+  { name: 'Proxmox', url: 'https://www.proxmox.com/' },
+  { name: 'Databasus', url: 'https://databasus.com/' },
+  { name: 'Backrest', url: 'https://garethgeorge.github.io/backrest/' },
+  { name: 'Forgejo', url: 'https://forgejo.org/' },
+  { name: 'LiteLLM', url: 'https://www.litellm.ai/' },
 ];

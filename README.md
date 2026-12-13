@@ -4,7 +4,9 @@ Personal website. A static Astro site that replaces the old Next.js one, deploye
 Pages under the custom domain `darko.kukovec.eu`. The public index follows the previous design —
 dark theme, Fira Mono, the same section order — with the data refreshed for 2026.
 
-**Status:** built and verified locally; not yet deployed.
+**Status:** deployed to GitHub Pages. The DNS record for `darko.kukovec.eu` still points at the old
+Vercel project, so the Pages build is reachable at `http://darkokukovec.github.io/darko.kukovec.eu/`
+and not yet at the custom domain.
 
 ```mermaid
 graph LR

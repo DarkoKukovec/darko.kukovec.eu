@@ -349,6 +349,7 @@ export const hardware: HardwareItem[] = [
   { name: 'Trpimir (Intel NUC8i7HVK, i7-8809G, 32 GB RAM, 2 TB NVMe)', note: 'transcoding' },
   { name: 'Home Assistant Yellow (Raspberry Pi CM4, 8 GB RAM, 256 GB storage, Zigbee coordinator)', url: 'https://www.nabucasa.com/hardware/', note: 'smart home hub' },
   { name: 'UniFi stack (Gateway Max, USW Lite 16 PoE switch, U6+ AP, Cloud Key Gen2 Plus)', note: 'network' },
+  { name: 'Bambu Lab P1S (CoreXY enclosed FDM, 256 mm cube)', note: 'with 1× AMS, 4-spool multicolour' },
   { name: 'Sam Altman says AGI needs $10 trillion of compute', note: 'I have a spare PoE port' },
   { name: 'Total RAM: 312 GB', note: '128 + 64 + 48 + 32 + 32 + 8' },
 ];

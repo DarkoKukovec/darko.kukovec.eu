@@ -62,10 +62,10 @@ export const profile = {
   name: 'Darko Kukovec',
   emoji: '🍪',
   location: 'Zagreb, Croatia',
-  role: 'Principal Frontend Engineer @ Infinum',
+  role: 'Principal Engineer @ Infinum',
   roleUrl: 'https://infinum.com',
   intro:
-    "I'm a Principal Frontend Engineer at Infinum, spending my time mostly making web, hybrid mobile, and sometimes desktop apps. Over the last few years I've gone deep on self-hosted infrastructure and local AI — I run a homelab where coding agents and language models run on hardware I own. In my free time I experiment with Node.js, the browser platform and everything else JavaScript related. I am a firm believer in Atwood's law.",
+    "I'm a Principal Engineer at Infinum, spending my time mostly making web, hybrid mobile, and sometimes desktop apps. Over the last few years I've gone deep on self-hosted infrastructure and local AI — I run a homelab where coding agents and language models run on hardware I own. In my free time I experiment with Node.js, the browser platform and everything else JavaScript related. I am a firm believer in Atwood's law.",
   atwoodUrl: 'https://blog.codinghorror.com/the-principle-of-least-power/',
 };
 

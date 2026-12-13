@@ -271,6 +271,7 @@ export const airports: Airport[] = [
   { flag: '🇲🇰', name: 'Skopje, North Macedonia' },
   { flag: '🇳🇴', name: 'Oslo, Norway' },
   { flag: '🇵🇱', name: 'Warsaw, Poland' },
+  { flag: '🇪🇸', name: 'Barcelona, Spain' },
   { flag: '🇪🇸', name: 'Madrid Barajas, Spain' },
   { flag: '🇪🇸', name: 'Jerez, Spain' },
   { flag: '🇸🇪', name: 'Stockholm Arlanda, Sweden' },

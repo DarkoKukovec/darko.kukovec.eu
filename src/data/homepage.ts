@@ -237,6 +237,7 @@ export const countries: Country[] = [
   { flag: '🇦🇹', name: 'Austria', pleasure: '2011 - Vienna, 2012 - Salzburg' },
   { flag: '🇧🇪', name: 'Belgium', pleasure: '2013 - Brussels' },
   { flag: '🇧🇦', name: 'Bosnia and Herzegovina', pleasure: '2012 - Sarajevo' },
+  { flag: '🇨🇦', name: 'Canada', pleasure: '2024 - Toronto, Niagara Falls' },
   { flag: '🇰🇾', name: 'Cayman Islands', business: '2015 - Grand Cayman' },
   { flag: '🇨🇿', name: 'Czech Republic', pleasure: '2011 - Prague, Brno' },
   { flag: '🇩🇰', name: 'Denmark', pleasure: '2014 - Copenhagen' },
@@ -265,6 +266,7 @@ export const countries: Country[] = [
 export const airports: Airport[] = [
   { flag: '🇧🇪', name: 'Brussels, Belgium' },
   { flag: '🇧🇪', name: 'Charleroi, Belgium' },
+  { flag: '🇨🇦', name: 'Lester B. Pearson International Airport, Toronto, Canada' },
   { flag: '🇭🇷', name: 'Zagreb, Croatia' },
   { flag: '🇩🇰', name: 'Copenhagen, Denmark' },
   { flag: '🇫🇮', name: 'Helsinki, Finland' },
@@ -289,6 +291,7 @@ export const airports: Airport[] = [
   { flag: '🇺🇸', name: 'George Bush International Airport, Houston, TX' },
   { flag: '🇺🇸', name: 'John F. Kennedy International Airport, New York, NY' },
   { flag: '🇺🇸', name: 'Newark Liberty International Airport, Newark, NJ' },
+  { flag: '🇺🇸', name: 'Ronald Reagan Washington National Airport, Washington, DC' },
 ];
 
 export const ships: Ship[] = [

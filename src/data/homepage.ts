@@ -303,19 +303,19 @@ export const ships: Ship[] = [
 
 export const activeShows: Show[] = [
   { icon: '💯', name: '8 out of 10 Cats Does Countdown' },
-  { icon: '👮', name: 'Brooklyn Nine-Nine' },
   { icon: '🤓', name: 'Last week tonight with John Oliver' },
-  { icon: '🤣', name: 'Saturday Night Live' },
-  { icon: '🚲', name: 'Stranger Things' },
+  { icon: '🔎', name: 'Only Murders in the Building' },
+  { icon: '👽', name: 'Pluribus' },
+  { icon: '🧊', name: 'Severance' },
   { icon: '⚽️', name: 'Ted Lasso' },
-  { icon: '🦸', name: 'The Boys' },
-  { icon: '🏙', name: 'The Daily Show with Trevor Noah' },
+  { icon: '🏙', name: 'The Daily Show' },
 ];
 
 export const endedShows: Show[] = [
   { icon: '📺', name: '30 Rock' },
   { icon: '👷', name: 'Arrested Development' },
   { icon: '👨‍🚀', name: 'Ascension' },
+  { icon: '👮', name: 'Brooklyn Nine-Nine' },
   { icon: '🕵️', name: 'Chuck' },
   { icon: '🎓', name: 'Community' },
   { icon: '👥', name: 'Dollhouse' },
@@ -329,7 +329,7 @@ export const endedShows: Show[] = [
   { icon: '🏞', name: 'Parks and Recreation' },
   { icon: '🏨', name: "Schitt's Creek" },
   { icon: '👨‍⚕️', name: 'Scrubs' },
-  { icon: '🎤', name: 'Seinfeld' },
+  { icon: '🚲', name: 'Stranger Things' },
   { icon: '👼', name: 'The Good Place' },
   { icon: '👨‍💻', name: 'The IT Crowd' },
   { icon: '📺', name: 'The Newsroom' },

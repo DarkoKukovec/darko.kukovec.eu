@@ -70,11 +70,10 @@ export const profile = {
 };
 
 export const links: LinkItem[] = [
-  { icon: '𝕏', label: 'Twitter', href: 'https://twitter.com/DarkoKukovec', text: '@DarkoKukovec' },
   { icon: '👨‍💻', label: 'GitHub', href: 'https://github.com/DarkoKukovec', text: '@DarkoKukovec' },
   { icon: '👨‍💼', label: 'LinkedIn', href: 'https://www.linkedin.com/in/darkokukovec/', text: 'darkokukovec' },
   { icon: '🔐', label: 'Keybase', href: 'https://keybase.io/darko', text: 'darko' },
-  { icon: '✉️', label: 'E-Mail', text: 'darko (at) kukovec.eu' },
+  { icon: '✉️', label: 'E-Mail', href: 'mailto:hi@kuk.is', text: 'hi@kuk.is' },
 ];
 
 export const talks: Talk[] = [
